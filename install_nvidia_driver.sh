@@ -22,10 +22,12 @@ detect_distro() {
     VERSION=$(cat /etc/debian_version)
   elif [ -f /etc/SuSe-release ]; then
     # Older SuSE/etc.
-    ...
+    DISTRO=SuSE
+    VERSION=$(cat /etc/SuSe-release | grep VERSION | cut -d'=' -f2 | tr -d ' ')
   elif [ -f /etc/redhat-release ]; then
     # Older Red Hat, CentOS, etc.
-    ...
+    DISTRO=$(cat /etc/redhat-release | awk '{print $1}')
+    VERSION=$(cat /etc/redhat-release | grep -oP '\d+\.\d+' | head -1)
   else
     # Fall back to uname, e.g. "Linux <version>", also works for BSD, etc.
     DISTRO=$(uname -s)
